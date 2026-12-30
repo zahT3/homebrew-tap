@@ -1,0 +1,25 @@
+name: copperkey
+on:
+  push:
+    branches: [main]
+    paths: [Formula/copperkey.rb, tests/copperkey.sh, .github/workflows/copperkey.yml]
+  pull_request:
+    paths: [Formula/copperkey.rb, tests/copperkey.sh, .github/workflows/copperkey.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tests/copperkey.sh
