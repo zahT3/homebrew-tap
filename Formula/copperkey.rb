@@ -10,8 +10,9 @@ class Copperkey < Formula
   def install
     system "make", "build/copperkey-auth"
     libexec.install "build/copperkey-auth"
-    # The keychain remembers the helper by path. The default path contains the version and
-    # disappears on upgrade, so point protected keys at the path that stays.
+    # The keychain remembers the helper by path and by binary. The default path contains the version
+    # and disappears on upgrade, so point protected keys at the path that stays. macOS may still ask
+    # again after an upgrade that changes the binary.
     inreplace "copperkey", 'os.path.join(HERE, "..", "libexec", "copperkey-auth")',
                            "\"#{opt_libexec}/copperkey-auth\""
     bin.install "copperkey"

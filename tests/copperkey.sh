@@ -2,6 +2,7 @@
 # Installs Formula/copperkey.rb from this checkout and uses the installed copperkey on a throwaway keychain.
 # For CI: it adds a tap and a formula to the Homebrew it runs on.
 set -euo pipefail
+unset COPPERKEY_AUTH
 cd "$(dirname "$0")/.."
 brew --version
 brew tap-new --no-git zaht3/tap >/dev/null
