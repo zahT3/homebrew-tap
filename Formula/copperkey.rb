@@ -1,8 +1,8 @@
 class Copperkey < Formula
   desc "API keys in the macOS Keychain, handed to one command at a time"
   homepage "https://github.com/zahT3/copperkey"
-  url "https://github.com/zahT3/copperkey/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "648d24c84b3af544e8829601733aa7e554e5123f40e28b84c8b9bc7e55e4e266"
+  url "https://github.com/zahT3/copperkey/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "b3cec5a61f533619b067558bcc8db0c6f900bb1aebdf7c733279c7473520b90e"
   license "MIT"
 
   depends_on :macos
